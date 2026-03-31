@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Radhakrishna Academy – Senior Secondary School, Ballia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#1b3d1b;--forest-mid:#2d5a2d;--crimson:#c0000c;--crimson-h:#8a0008;
+  --gold:#c9a227;--gold-l:#e8c254;--cream:#faf7f0;--white:#fff;
+  --dark:#0e1a0e;--mid:#5a6e5a;--light:#f4f4ef;--border:#ddd8cc;
+  --sh:0 8px 36px rgba(0,0,0,.12);--shl:0 20px 60px rgba(0,0,0,.18);
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);background:var(--white);overflow-x:hidden;line-height:1.6}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.13}
+
+/* utils */
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.stag{font-size:10.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--crimson);display:inline-flex;align-items:center;gap:8px;margin-bottom:16px}
+.stag::before{content:'';width:22px;height:2px;background:var(--crimson);display:inline-block}
+.shead{text-align:center;margin-bottom:54px}
+.shead h2{font-size:clamp(27px,3.5vw,43px);color:var(--forest);margin-bottom:13px}
+.shead p{font-size:16px;color:var(--mid);max-width:530px;margin:0 auto;line-height:1.75}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:6px;font-size:13.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;transition:all .25s;border:2px solid transparent;white-space:nowrap;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-red{background:var(--crimson);color:#fff}.btn-red:hover{background:var(--crimson-h);transform:translateY(-2px);box-shadow:0 8px 24px rgba(192,0,12,.35)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}.btn-ghost:hover{background:#fff;color:var(--dark);border-color:#fff}
+.btn-green{background:var(--forest);color:#fff}.btn-green:hover{background:#0f200f;transform:translateY(-2px);box-shadow:0 8px 24px rgba(27,61,27,.35)}
+.btn-white{background:#fff;color:var(--crimson)}.btn-white:hover{background:var(--cream);transform:translateY(-2px)}
+
+/* ── NAVBAR ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:box-shadow .3s}
+.nstrip{background:var(--forest);padding:7px 0;font-size:11.5px;color:rgba(255,255,255,.68)}
+.nstrip .ni{display:flex;justify-content:space-between;align-items:center}
+.nstrip a{color:rgba(255,255,255,.68);margin-left:18px;transition:color .2s}.nstrip a:hover{color:#fff}
+.nbadge{background:var(--crimson);color:#fff;padding:2px 10px;border-radius:50px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.nbar{background:#fff;border-bottom:1px solid var(--border)}
+.ninner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.nbrand{display:flex;align-items:center;gap:12px}
+.nlogo{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2.5px solid var(--forest);flex-shrink:0}
+.nlogofall{width:54px;height:54px;border-radius:50%;background:var(--forest);color:#fff;display:none;align-items:center;justify-content:center;font-size:18px;font-weight:800;font-family:'Playfair Display',serif;flex-shrink:0}
+/* School name as image in navbar */
+.nname-img{height:36px;width:auto;max-width:220px;object-fit:contain;display:block}
+.btext .bn{font-family:'Playfair Display',serif;font-weight:900;font-size:16px;color:var(--forest);line-height:1.1}
+.btext .bs{font-size:9.5px;color:var(--mid);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.nlinks{display:flex;align-items:center;gap:2px}
+.nlinks a{padding:8px 12px;font-size:13px;font-weight:500;color:var(--dark);border-radius:6px;transition:all .2s}
+.nlinks a:hover{color:var(--forest);background:var(--light)}
+.nlinks a.active{color:var(--crimson);font-weight:600}
+.napply{background:var(--crimson)!important;color:#fff!important;margin-left:6px;font-weight:700!important}
+.napply:hover{background:var(--crimson-h)!important}
+.ham{display:none;background:none;border:none;padding:6px;cursor:pointer;border-radius:6px}
+.ham span{display:block;width:23px;height:2px;background:var(--dark);margin:5px 0;transition:all .3s;border-radius:2px}
+.ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.ham.open span:nth-child(2){opacity:0}
+.ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu{display:none;background:#fff;max-height:0;overflow:hidden;transition:max-height .4s,padding .3s;border-top:1px solid var(--border)}
+.mmenu.open{max-height:500px;padding:12px 0 20px;display:block}
+.mmenu a{display:block;padding:13px 24px;font-size:15px;font-weight:500;color:var(--dark);border-bottom:1px solid var(--border);transition:background .2s}
+.mmenu a:hover{background:var(--light)}
+.mmenu .mapply{color:var(--crimson);font-weight:700;border:none;margin:12px 24px 0;border-radius:6px;background:var(--cream)}
+#nav.scrolled .nbar{box-shadow:0 4px 20px rgba(0,0,0,.1)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;background:#0c1f0d;display:flex;align-items:center;padding-top:112px;position:relative;overflow:hidden}
+
+/* Video background */
+.hvid-wrap{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hvid-wrap video{
+  position:absolute;top:50%;left:50%;
+  min-width:100%;min-height:100%;width:auto;height:auto;
+  transform:translate(-50%,-50%);
+  object-fit:cover;
+}
+/* Multi-layer overlay: darkens the video so text is always legible */
+.hvid-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(148deg,rgba(8,22,9,.82) 0%,rgba(27,61,27,.72) 45%,rgba(18,38,8,.78) 100%);
+}
+/* Subtle colour accent on top of overlay */
+.hvid-tint{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(ellipse 55% 45% at 82% 28%,rgba(192,0,12,.18) 0%,transparent 65%),
+    radial-gradient(ellipse 38% 38% at 12% 72%,rgba(201,162,39,.10) 0%,transparent 55%);
+}
+/* Dot-grid texture on top */
+.hdots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px}
+
+/* Mute / unmute toggle — hidden until video loads */
+.hvid-mute{
+  position:fixed;bottom:80px;right:26px;z-index:3000;
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(8px);
+  border:1.5px solid rgba(255,255,255,.25);
+  color:#fff;font-size:17px;cursor:pointer;
+  display:none;align-items:center;justify-content:center;
+  transition:all .25s;font-family:'DM Sans',sans-serif;
+}
+.hvid-mute:hover{background:rgba(0,0,0,.85);border-color:rgba(255,255,255,.5)}
+/* Show mute button once video is active (no-video class removed) */
+#hvidWrap:not(.no-video) ~ * #hvidMute,
+.video-active .hvid-mute{ display:flex; }
+
+/* Fallback: when no video uploaded, keep a gradient visible */
+.hvid-wrap.no-video .hvid-overlay{
+  background:linear-gradient(148deg,#0c1f0d 0%,var(--forest) 45%,#192e0a 100%);
+}
+
+/* Legacy hbg class — now unused but kept harmless */
+.hbg{display:none}
+.hwrap{position:relative;z-index:5;display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding:64px 0}
+.hinner-content{max-width:620px;width:100%}
+/* hero text */
+.hpill{display:inline-flex;align-items:center;gap:9px;background:rgba(201,162,39,.15);border:1px solid rgba(201,162,39,.3);color:var(--gold-l);padding:7px 16px;border-radius:50px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:26px}
+.hpill .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hh1{font-size:clamp(38px,5.2vw,70px);color:#fff;line-height:1.08;margin-bottom:10px}
+.hh1 em{font-style:normal;color:var(--gold);display:block}
+.hsub{font-size:17px;color:rgba(255,255,255,.62);font-weight:300;line-height:1.78;max-width:520px;margin-bottom:36px;margin-left:auto}
+.hctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px;justify-content:flex-end}
+.hstats{display:flex;gap:0;padding-top:34px;border-top:1px solid rgba(255,255,255,.12);justify-content:flex-end}
+.hst{padding:0 30px 0 0;border-right:1px solid rgba(255,255,255,.12);margin-right:30px}
+.hst:last-child{border:none;margin:0;padding:0}
+.hst .n{font-family:'Bebas Neue',sans-serif;font-size:44px;color:#fff;line-height:1}
+.hst .n span{color:var(--gold)}
+.hst .l{font-size:11px;color:rgba(255,255,255,.46);letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+/* hero right — removed */
+.hvisual{display:none!important}
+.fico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.fico.g{background:#eaf5ea}.fico.r{background:#fdecea}
+.ftx strong{display:block;font-size:14px;font-weight:700;color:var(--dark)}
+.ftx span{font-size:11px;color:var(--mid)}
+
+/* ── MARQUEE ── */
+.mq{background:var(--crimson);padding:13px 0;overflow:hidden;white-space:nowrap}
+.mqt{display:inline-flex;align-items:center;gap:50px;animation:mscroll 28s linear infinite}
+.mqt span{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.mqs{color:rgba(255,255,255,.33);font-size:8px}
+@keyframes mscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── WHY ── */
+#why{padding:100px 0;background:var(--cream)}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.wcopy h2{font-size:clamp(30px,3.5vw,46px);color:var(--forest);margin-bottom:18px}
+.wcopy .wi{font-size:16px;color:var(--mid);line-height:1.8;margin-bottom:32px}
+.diffs{display:flex;flex-direction:column;gap:13px}
+.diff{display:flex;align-items:flex-start;gap:15px;padding:17px 19px;background:#fff;border-radius:var(--r);border-left:4px solid var(--forest);box-shadow:0 4px 16px rgba(0,0,0,.07);transition:all .25s}
+.diff:hover{border-left-color:var(--crimson);transform:translateX(6px);box-shadow:var(--sh)}
+.di{font-size:22px;margin-top:2px;flex-shrink:0}
+.diff h4{font-size:14.5px;font-weight:700;color:var(--dark);margin-bottom:4px;font-family:'DM Sans',sans-serif}
+.diff p{font-size:13px;color:var(--mid);line-height:1.65}
+.wvisual{position:relative}
+.wframe{border-radius:22px;overflow:hidden;aspect-ratio:3/4;position:relative;box-shadow:var(--shl)}
+.wframe img{width:100%;height:100%;object-fit:cover}
+.wframe .wov{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,31,13,.65) 0%,transparent 55%)}
+.wqbox{position:absolute;bottom:-18px;left:-26px;right:22px;background:#fff;border-radius:16px;padding:22px 24px;box-shadow:var(--shl)}
+.wqbox blockquote{font-family:'Playfair Display',serif;font-style:italic;font-size:16px;color:var(--forest);line-height:1.55;margin-bottom:9px}
+.wqbox .attr{font-size:11px;color:var(--mid);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.wchip{position:absolute;top:26px;right:-22px;background:var(--forest);border-radius:14px;padding:17px 14px;text-align:center;width:116px;box-shadow:var(--sh)}
+.wchip .big{font-family:'Bebas Neue';font-size:38px;color:var(--gold);line-height:1}
+.wchip .sm{font-size:10px;color:rgba(255,255,255,.62);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+
+/* ── ACADEMICS ── */
+#academics{padding:100px 0;background:#fff}
+.pathway{display:grid;grid-template-columns:repeat(4,1fr);border-radius:var(--r);overflow:hidden;box-shadow:var(--shl)}
+.pc{padding:40px 24px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:default}
+.pc:hover{transform:translateY(-10px);z-index:2;box-shadow:0 24px 56px rgba(0,0,0,.22)}
+.pc:nth-child(1){background:var(--forest);color:#fff}
+.pc:nth-child(2){background:#dff0df}
+.pc:nth-child(3){background:#fdecea}
+.pc:nth-child(4){background:#1a2635;color:#fff}
+.pcn{font-family:'Bebas Neue';font-size:88px;position:absolute;top:4px;right:10px;opacity:.08;line-height:1}
+.pci{font-size:36px;margin-bottom:17px}
+.pcs{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:9px;opacity:.58}
+.pc:nth-child(2) .pcs,.pc:nth-child(3) .pcs{color:var(--mid)}
+.pct{font-size:20px;font-weight:800;margin-bottom:9px;font-family:'DM Sans',sans-serif}
+.pc:nth-child(2) .pct{color:var(--forest)}
+.pc:nth-child(3) .pct{color:var(--crimson)}
+.pcg{font-size:12.5px;opacity:.62;margin-bottom:14px}
+.pctags{display:flex;flex-wrap:wrap;gap:5px}
+.pctag{font-size:10.5px;padding:4px 10px;border-radius:50px;font-weight:600}
+.pc:nth-child(1) .pctag,.pc:nth-child(4) .pctag{background:rgba(255,255,255,.15);color:rgba(255,255,255,.9)}
+.pc:nth-child(2) .pctag{background:rgba(27,61,27,.1);color:var(--forest)}
+.pc:nth-child(3) .pctag{background:rgba(192,0,12,.1);color:var(--crimson)}
+
+/* ── CO-CURRICULAR ── */
+#cocurricular{padding:100px 0;background:var(--forest)}
+#cocurricular .stag{color:var(--gold-l)}.#cocurricular .stag::before{background:var(--gold)}
+#cocurricular .shead h2{color:#fff}
+#cocurricular .shead p{color:rgba(255,255,255,.56)}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:21px}
+.act{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:33px 25px;transition:all .3s;position:relative;overflow:hidden}
+.act::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--crimson));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.act:hover::before{transform:scaleX(1)}
+.act:hover{background:rgba(255,255,255,.09);border-color:rgba(201,162,39,.35);transform:translateY(-6px)}
+.act-i{font-size:36px;margin-bottom:17px}
+.act h3{font-size:18.5px;color:#fff;margin-bottom:9px}
+.act p{font-size:13.5px;color:rgba(255,255,255,.5);line-height:1.72}
+
+/* ── INFRA ── */
+#infrastructure{padding:100px 0;background:var(--light)}
+.inflay{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:240px 240px;gap:16px}
+.inf{border-radius:var(--r);overflow:hidden;position:relative;transition:transform .3s}
+.inf:hover{transform:scale(1.022);z-index:2}
+.inf.big{grid-column:1/3;grid-row:1/3}
+.inf img{width:100%;height:100%;object-fit:cover;display:block}
+.infov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,transparent 55%)}
+.inflb{position:absolute;bottom:0;left:0;right:0;padding:20px 19px}
+.inflb h3{font-size:17px;color:#fff;margin-bottom:3px}
+.inflb p{font-size:12px;color:rgba(255,255,255,.6)}
+.infph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+.ip1{background:linear-gradient(135deg,#1b3d1b,#3d7a3d)}
+.ip2{background:linear-gradient(135deg,#3d1b1b,#8a0008)}
+.ip3{background:linear-gradient(135deg,#1b2a3d,#2d4060)}
+.ip4{background:linear-gradient(135deg,#2a1b3d,#3d2a60)}
+.ip5{background:linear-gradient(135deg,#3d3a1b,#6a6030)}
+.infph .pi{font-size:42px}
+.infph .pt{font-size:11px;color:rgba(255,255,255,.56);letter-spacing:.12em;text-transform:uppercase}
+
+/* ── TESTIMONIALS ── */
+#testimonials{padding:100px 0;background:#fff}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.tc{background:var(--cream);border-radius:18px;padding:33px;border:1px solid var(--border);position:relative;transition:all .3s}
+.tc:hover{box-shadow:var(--shl);transform:translateY(-7px)}
+.tc::before{content:'\201C';font-family:'Playfair Display';font-size:88px;color:var(--forest);opacity:.08;position:absolute;top:6px;right:20px;line-height:1}
+.tstars{color:var(--gold);font-size:15px;letter-spacing:2px;margin-bottom:13px}
+.tc p{font-size:15px;line-height:1.8;color:var(--dark);font-style:italic;margin-bottom:21px}
+.tau{display:flex;align-items:center;gap:13px}
+.tav{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;font-family:'Playfair Display',serif;flex-shrink:0}
+.av1{background:var(--forest)}.av2{background:var(--crimson)}.av3{background:var(--gold)}
+.tnm strong{display:block;font-size:14px;font-weight:700;color:var(--dark)}
+.tnm span{font-size:12px;color:var(--mid)}
+
+/* ── CTA BANNER ── */
+#ctabanner{padding:78px 0;background:linear-gradient(135deg,var(--crimson) 0%,#8a0008 100%);position:relative;overflow:hidden}
+#ctabanner::before{content:'2026–27';font-family:'Bebas Neue';font-size:210px;color:rgba(255,255,255,.05);position:absolute;right:-10px;top:50%;transform:translateY(-50%);line-height:1;pointer-events:none}
+.ctai{text-align:center;position:relative;z-index:2}
+.ctai h2{font-size:clamp(28px,4vw,50px);color:#fff;margin-bottom:12px}
+.ctai p{font-size:17px;color:rgba(255,255,255,.7);margin-bottom:32px}
+.ctabtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ── ADMISSIONS ── */
+#admissions{padding:100px 0;background:var(--cream)}
+.admgrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.admi h2{font-size:clamp(27px,3vw,41px);color:var(--forest);margin-bottom:17px}
+.admi .awi{font-size:15.5px;color:var(--mid);line-height:1.8;margin-bottom:28px}
+.steps{display:flex;flex-direction:column;gap:14px}
+.step{display:flex;align-items:flex-start;gap:15px;padding:17px 19px;background:#fff;border-radius:var(--r);box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.stepn{width:38px;height:38px;border-radius:50%;background:var(--forest);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue';font-size:17px;flex-shrink:0}
+.step h4{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:4px;font-family:'DM Sans',sans-serif}
+.step p{font-size:13px;color:var(--mid);line-height:1.6}
+.fcard{background:#fff;border-radius:20px;padding:36px;box-shadow:var(--shl);border:1px solid var(--border)}
+.fcard h3{font-size:21px;color:var(--forest);margin-bottom:6px}
+.fcard .fsub{font-size:13px;color:var(--mid);margin-bottom:24px}
+.fg{margin-bottom:15px}
+.fg label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);margin-bottom:7px}
+.fg input,.fg select,.fg textarea{width:100%;padding:12px 15px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--dark);background:#fff;transition:border-color .2s;outline:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--forest)}
+.fg textarea{resize:vertical;min-height:82px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fsub2{width:100%;padding:15px;background:var(--forest);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.fsub2:hover{background:#0f200f;transform:translateY(-2px);box-shadow:0 8px 24px rgba(27,61,27,.3)}
+.fnote{text-align:center;font-size:12px;color:var(--mid);margin-top:10px}
+
+/* ── EVENTS ── */
+#events{padding:100px 0;background:#fff}
+.evgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.evc{border-radius:var(--r);overflow:hidden;border:1px solid var(--border);transition:all .3s}
+.evc:hover{box-shadow:var(--shl);transform:translateY(-7px)}
+.evt{height:178px;position:relative;display:flex;align-items:center;justify-content:center;font-size:50px}
+.et1{background:linear-gradient(135deg,#1b3d1b,#3d7a3d)}
+.et2{background:linear-gradient(135deg,#3d1b1b,#8a0008)}
+.et3{background:linear-gradient(135deg,#1b253d,#2d3d60)}
+.evdt{position:absolute;top:14px;left:14px;background:#fff;border-radius:8px;padding:7px 11px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.evdt .d{font-family:'Bebas Neue';font-size:25px;line-height:1;color:var(--crimson)}
+.evdt .m{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--mid);font-weight:700}
+.evb{padding:21px}
+.evtype{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--crimson);margin-bottom:7px}
+.evb h3{font-size:17px;color:var(--dark);margin-bottom:7px}
+.evb p{font-size:13px;color:var(--mid);line-height:1.64}
+
+/* ── GALLERY + UPLOAD ── */
+#gallery{padding:100px 0;background:var(--forest)}
+#gallery .stag{color:var(--gold-l)}
+#gallery .shead h2{color:#fff}
+#gallery .shead p{color:rgba(255,255,255,.52)}
+
+/* Upload panel */
+.upanel{background:rgba(255,255,255,.07);border:1.5px dashed rgba(255,255,255,.22);border-radius:var(--r);padding:26px;margin-bottom:28px}
+.uptitle{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.78);margin-bottom:16px}
+.uptitle .ubadge{background:var(--gold);color:var(--dark);padding:2px 9px;border-radius:50px;font-size:10px;font-weight:700;letter-spacing:.08em}
+.uslots{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+.uslot{aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;cursor:pointer;border:1.5px dashed rgba(255,255,255,.2);transition:border-color .2s}
+.uslot:hover{border-color:rgba(201,162,39,.6)}
+.uslot input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
+.upreview{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:rgba(255,255,255,.04);transition:background .2s}
+.upreview:hover{background:rgba(255,255,255,.09)}
+.upreview .ui{font-size:22px;opacity:.48}
+.upreview .ut{font-size:10px;color:rgba(255,255,255,.38);letter-spacing:.06em;text-transform:uppercase}
+.simg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.srm{position:absolute;top:4px;right:4px;z-index:3;width:19px;height:19px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;border:none;font-size:10px;display:none;align-items:center;justify-content:center;cursor:pointer;line-height:1}
+.uslot:hover .srm{display:flex}
+/* Gallery grid */
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:200px 200px;gap:13px}
+.gi{border-radius:12px;overflow:hidden;position:relative;cursor:pointer;transition:transform .3s}
+.gi:hover{transform:scale(1.03);z-index:2}
+.gi.gbig{grid-column:span 2;grid-row:span 2}
+.gi img{width:100%;height:100%;object-fit:cover;display:block}
+.giph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:34px}
+.gp1{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.gp2{background:rgba(192,0,12,.22);border:1px solid rgba(192,0,12,.18)}
+.gp3{background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.12)}
+.gp4{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.gp5{background:rgba(192,0,12,.13);border:1px solid rgba(192,0,12,.1)}
+.gp6{background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.08)}
+.giov{position:absolute;inset:0;background:rgba(27,61,27,.72);opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff}
+.gi:hover .giov{opacity:1}
+
+/* ── CONTACT ── */
+#contact{padding:100px 0;background:var(--cream)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:54px}
+.cinfo h2{font-size:clamp(27px,3vw,40px);color:var(--forest);margin-bottom:17px}
+.cinfo .ci2{font-size:15.5px;color:var(--mid);line-height:1.8;margin-bottom:30px}
+.bcard{background:#fff;border-radius:var(--r);padding:24px;margin-bottom:17px;border:1px solid var(--border);box-shadow:0 4px 16px rgba(0,0,0,.07);transition:box-shadow .25s}
+.bcard:hover{box-shadow:var(--sh)}
+.btag{display:inline-block;padding:3px 11px;border-radius:50px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.bmain{background:#e8f5e8;color:var(--forest)}.bcity{background:#fdecea;color:var(--crimson)}
+.bcard h4{font-size:15px;color:var(--dark);margin-bottom:11px;font-family:'DM Sans',sans-serif}
+.cdet{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--mid);margin-bottom:8px;line-height:1.5}
+.cdet .cci{font-size:14px;flex-shrink:0;margin-top:1px}
+.mbox{border-radius:20px;overflow:hidden;height:100%;min-height:380px;background:linear-gradient(135deg,var(--forest),var(--forest-mid));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:2px solid rgba(255,255,255,.07)}
+.mbox .mi{font-size:54px}
+.mbox h3{font-family:'Playfair Display',serif;font-size:20px;color:#fff}
+.mbox p{font-size:13.5px;color:rgba(255,255,255,.52)}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);padding:60px 0 0}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:38px;padding-bottom:48px}
+.fbrand .flogo{display:flex;flex-direction:row;align-items:center;gap:13px;margin-bottom:15px}
+.fbrand .flogo .flogo-mark{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.2);flex-shrink:0;display:block}
+.fbrand .flogo .flogo-mark-fall{width:44px;height:44px;border-radius:50%;background:var(--forest-mid);color:#fff;display:none;align-items:center;justify-content:center;font-size:15px;font-weight:800;font-family:'Playfair Display',serif;flex-shrink:0;border:2px solid rgba(255,255,255,.2)}
+.fbrand .flogo .flogo-name{height:30px;width:auto;max-width:180px;object-fit:contain;display:block}
+.fbrand .flogo .flogo-name-fall{font-family:'Playfair Display',serif;font-size:15.5px;color:#fff;font-weight:700;line-height:1.2;display:none}
+.fbrand p{font-size:13px;color:rgba(255,255,255,.46);line-height:1.8;margin-bottom:18px}
+.fmotto{font-size:11.5px;color:rgba(255,255,255,.32);font-style:italic;margin-bottom:18px}
+.fsoc{display:flex;gap:9px}
+.fsoc a{width:34px;height:34px;border-radius:7px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.52);display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}
+.fsoc a:hover{background:var(--forest);color:#fff}
+.fcol h5{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:17px;font-family:'DM Sans',sans-serif}
+.fcol ul{list-style:none}
+.fcol ul li{margin-bottom:9px}
+.fcol ul li a{font-size:13px;color:rgba(255,255,255,.46);transition:color .2s}
+.fcol ul li a:hover{color:#fff}
+.fbot{border-top:1px solid rgba(255,255,255,.07);padding:19px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.3)}
+.cbsepill{background:var(--forest);color:rgba(255,255,255,.78);padding:3px 11px;border-radius:50px;font-size:10.5px;font-weight:700;letter-spacing:.06em}
+
+/* ── WHATSAPP ── */
+.wa{position:fixed;bottom:26px;right:26px;z-index:999;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(37,211,102,.45);cursor:pointer;transition:transform .3s;text-decoration:none}
+.wa:hover{transform:scale(1.12)}
+.wa svg{width:28px;height:28px;fill:#fff}
+.waring{position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(37,211,102,.5);animation:wap 2.2s ease infinite}
+@keyframes wap{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+.watip{position:absolute;right:64px;background:var(--dark);color:#fff;padding:7px 13px;border-radius:7px;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s;font-family:'DM Sans',sans-serif}
+.wa:hover .watip{opacity:1}
+
+/* ── REVEAL ANIMATIONS ── */
+.rev{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.rev.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hwrap{align-items:flex-end}
+  .wgrid{grid-template-columns:1fr}
+  .wvisual{display:none}
+  .pathway{grid-template-columns:1fr 1fr}
+  .acts{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .ggrid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}
+  .gi.gbig{grid-column:span 1;grid-row:span 1}
+  .uslots{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:768px){
+  .nlinks,.nstrip{display:none}
+  .ham{display:block}
+  .hwrap{align-items:center;text-align:center}
+  .hsub{margin-left:0}
+  .hctas{justify-content:center}
+  .hstats{justify-content:center}
+  .pathway{grid-template-columns:1fr}
+  .acts{grid-template-columns:1fr}
+  .tgrid,.evgrid{grid-template-columns:1fr}
+  .admgrid,.cgrid{grid-template-columns:1fr}
+  .inflay{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .inf.big{grid-column:1/3;grid-row:span 1}
+  .fgrid{grid-template-columns:1fr}
+  .fbot{flex-direction:column;text-align:center}
+  .frow{grid-template-columns:1fr}
+  .hctas{flex-direction:column}
+  .hctas .btn{width:100%;justify-content:center}
+  .hstats{gap:16px}
+  .ctabtns{flex-direction:column;align-items:center}
+  .uslots{grid-template-columns:repeat(2,1fr)}
+  [id]{scroll-margin-top:88px}
+}
+@media(max-width:480px){
+  .inflay{grid-template-columns:1fr}
+  .inf.big{grid-column:1}
+  .ggrid{grid-template-columns:1fr}
+  .uslots{grid-template-columns:repeat(2,1fr)}
+}
+[id]{scroll-margin-top:114px}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="nav">
+  <div class="nstrip">
+    <div class="container ni">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span class="nbadge">Admissions Open 2026–27</span>
+        <span>📍 Sawarubandh, Akhar &amp; Japlinganj, Ballia, UP</span>
+      </div>
+      <div>
+        <a href="/cdn-cgi/l/email-protection#f0999e969fb082919498919b829983989e9191939194959d89de959485de999e">✉ <span class="__cf_email__" data-cfemail="cda4a3aba28dbfaca9a5aca6bfa4bea5a3acacaeaca9a8a0b4e3a8a9b8e3a4a3">[email&#160;protected]</span></a>
+        <a href="tel:+917XXXXXXXXX">📞 +91-7XXX-XXX-XXX</a>
+      </div>
+    </div>
+  </div>
+  <div class="nbar">
+    <div class="container">
+      <div class="ninner">
+        <a href="#hero" class="nbrand">
+          <!--
+          ┌─────────────────────────────────────────────────────────────┐
+          │  IMAGE 1 OF 7 — SCHOOL LOGO (Navbar)                       │
+          │  File name : logo.png                                       │
+          │  Place in  : same folder as index.html                     │
+          │  Size      : 54×54 px (square), PNG with transparent bg    │
+          │  Used in   : top-left corner of navbar on every page       │
+          └─────────────────────────────────────────────────────────────┘
+          -->
+          <img src="logo.png" alt="Radhakrishna Academy" class="nlogo"
+            onerror="this.style.display='none';document.getElementById('nlogofall').style.display='flex'">
+          <div class="nlogofall" id="nlogofall">RA</div>
+          <!--
+          ┌─────────────────────────────────────────────────────────────┐
+          │  IMAGE 2 OF 7 — SCHOOL NAME BANNER (Navbar)                │
+          │  File name : school-name.png                                │
+          │  Place in  : same folder as index.html                     │
+          │  Size      : ~400×72 px, PNG with transparent background   │
+          │  Content   : Full school name text as an image/logo        │
+          │  Note      : If omitted, text fallback is shown instead    │
+          └─────────────────────────────────────────────────────────────┘
+          -->
+          <img src="school-name.png" alt="Radhakrishna Academy" class="nname-img"
+               onerror="this.style.display='none';document.getElementById('nnamefallback').style.display='block'">
+          <!-- Fallback text shown only if school-name.png is missing -->
+          <div class="btext" id="nnamefallback" style="display:none">
+            <div class="bn">Radhakrishna Academy</div>
+            <div class="bs">CBSE Senior Secondary · Ballia, UP</div>
+          </div>
+        </a>
+        <div class="nlinks">
+          <a href="about.html">About</a>
+          <a href="#academics">Academics</a>
+          <a href="#cocurricular">Activities</a>
+          <a href="#infrastructure">Campus</a>
+          <a href="#events">Events</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+          <a href="#admissions" class="napply">Apply Now →</a>
+        </div>
+        <button class="ham" id="ham" onclick="toggleNav()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <a href="about.html" onclick="closeNav()">About Us</a>
+    <a href="#academics" onclick="closeNav()">Academics</a>
+    <a href="#cocurricular" onclick="closeNav()">Co-Curricular</a>
+    <a href="#infrastructure" onclick="closeNav()">Campus</a>
+    <a href="#events" onclick="closeNav()">Events</a>
+    <a href="#gallery" onclick="closeNav()">Gallery</a>
+    <a href="#contact" onclick="closeNav()">Contact</a>
+    <a href="#admissions" onclick="closeNav()" class="mapply">→ Apply for Admission 2026–27</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+
+  <!--
+  ┌───────────────────────────────────────────────────────────────────────┐
+  │  BACKGROUND VIDEO — HERO SECTION                                      │
+  │  File name : hero-video.mp4                                           │
+  │  Place in  : same folder as index.html                               │
+  │  Format    : MP4, H.264 encoded (standard MP4), any resolution       │
+  │  Tips      : Use a scenic campus/student video, 15–60 sec loop       │
+  │              Mute button appears automatically once video loads.      │
+  │  Fallback  : A dark green gradient is shown if no video is found.    │
+  └───────────────────────────────────────────────────────────────────────┘
+  -->
+  <div class="hvid-wrap no-video" id="hvidWrap">
+    <video id="heroBgVideo" muted loop playsinline autoplay
+           style="position:absolute;top:50%;left:50%;min-width:100%;min-height:100%;
+                  width:auto;height:auto;transform:translate(-50%,-50%);object-fit:cover;"
+           oncanplay="document.getElementById('hvidWrap').classList.remove('no-video')"
+           onerror="document.getElementById('hvidWrap').classList.add('no-video')">
+      <!-- ▼ Place hero-video.mp4 in the same folder — the video loads automatically ▼ -->
+       <source src="hero-video.mp4" type="video/mp4">
+    </video>
+    <div class="hvid-overlay"></div>
+    <div class="hvid-tint"></div>
+    <div class="hdots"></div>
+  </div>
+
+  <!-- Mute/Unmute — only visible when video is playing -->
+  <button class="hvid-mute" id="hvidMute" onclick="toggleMute()" title="Mute / Unmute">🔇</button>
+
+  <div class="container">
+    <div class="hwrap">
+      <div class="hinner-content">
+        <div class="hpill"><span class="dot"></span>Admissions Open — Session 2026–27</div>
+        <h1 class="hh1">Where Confidence<em>Becomes Identity.</em></h1>
+        <p class="hsub">We don't just teach subjects. We build the kind of young people who walk into any room and own it — through knowledge, character, and the courage to lead.</p>
+        <div class="hctas">
+          <a href="#admissions" class="btn btn-red">Apply for Admission →</a>
+          <a href="#contact" class="btn btn-ghost">Book a School Visit</a>
+        </div>
+        <div class="hstats">
+          <div class="hst"><div class="n">15<span>+</span></div><div class="l">Years of Excellence</div></div>
+          <div class="hst"><div class="n">1200<span>+</span></div><div class="l">Students Enrolled</div></div>
+          <div class="hst"><div class="n">98<span>%</span></div><div class="l">Board Pass Rate</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="mq" aria-hidden="true">
+  <div class="mqt">
+    <span>Character</span><span class="mqs">◆</span><span>Culture</span><span class="mqs">◆</span><span>Conscience</span><span class="mqs">◆</span><span>Literacy for All</span><span class="mqs">◆</span><span>Admissions Open 2026–27</span><span class="mqs">◆</span><span>CBSE Senior Secondary School</span><span class="mqs">◆</span><span>Ballia, Uttar Pradesh</span><span class="mqs">◆</span>
+    <span>Character</span><span class="mqs">◆</span><span>Culture</span><span class="mqs">◆</span><span>Conscience</span><span class="mqs">◆</span><span>Literacy for All</span><span class="mqs">◆</span><span>Admissions Open 2026–27</span><span class="mqs">◆</span><span>CBSE Senior Secondary School</span><span class="mqs">◆</span><span>Ballia, Uttar Pradesh</span><span class="mqs">◆</span>
+  </div>
+</div>
+
+<!-- ═══ WHY ═══ -->
+<section id="why">
+  <div class="container">
+    <div class="wgrid">
+      <div class="rev">
+        <span class="stag">Why Radhakrishna Academy</span>
+        <h2>Marks fade.<br>Skills stay.</h2>
+        <p class="wi">In an era where every school claims to be "the best," we focus on something deeper — building young people genuinely prepared for life, not just examinations.</p>
+        <div class="diffs">
+          <div class="diff"><div class="di">🎤</div><div><h4>Communication as a Core Skill</h4><p>Every student learns to speak, present, debate, and negotiate — skills that matter far beyond any syllabus.</p></div></div>
+          <div class="diff"><div class="di">🧭</div><div><h4>Leadership by Practice, Not Theory</h4><p>House systems, student councils, and real responsibilities shape leaders ready from Day 1.</p></div></div>
+          <div class="diff"><div class="di">🔬</div><div><h4>Future-Ready Curriculum</h4><p>CBSE rigour combined with critical thinking, digital literacy, and applied learning across every grade.</p></div></div>
+          <div class="diff"><div class="di">❤️</div><div><h4>Values That Root, Wings That Fly</h4><p>We honour Indian culture while preparing students to thrive in a global world.</p></div></div>
+        </div>
+      </div>
+      <div class="wvisual rev d2">
+        <div class="wframe">
+          <!--
+          ┌─────────────────────────────────────────────────────────────┐
+          │  IMAGE 3 OF 7 — "WHY US" SECTION (About / Left column)     │
+          │  File name : about-photo.jpg                                │
+          │  Place in  : same folder as index.html                     │
+          │  Size      : ~800×1067 px (portrait, 3:4 ratio)            │
+          │  Content   : Students in class / teacher moment / campus    │
+          └─────────────────────────────────────────────────────────────┘
+          -->
+          <img src="about-photo.jpg" alt="Students" onerror="this.parentElement.style.background='linear-gradient(135deg,#1b3d1b,#3d7a3d)'">
+          <div class="wov"></div>
+        </div>
+        <div class="wqbox">
+          <blockquote>"Confidence is the first qualification we build in every child."</blockquote>
+          <div class="attr">— Radhakrishna Academy Mission</div>
+        </div>
+        <div class="wchip"><div class="big">K–12</div><div class="sm">Full Pathway</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ACADEMICS ═══ -->
+<section id="academics">
+  <div class="container">
+    <div class="shead rev">
+      <span class="stag">Academics</span>
+      <h2>A Complete Journey,<br>From Curiosity to Career</h2>
+      <p>One institution. Five stages. A seamless pathway designed to evolve with your child — every single year.</p>
+    </div>
+    <div class="pathway rev">
+      <div class="pc"><div class="pcn">01</div><div class="pci">🌱</div><div class="pcs">Stage 01</div><h3 class="pct">Pre-Primary</h3><p class="pcg">Nursery · LKG · UKG</p><div class="pctags"><span class="pctag">Play-Based</span><span class="pctag">Motor Skills</span><span class="pctag">Language</span></div></div>
+      <div class="pc"><div class="pcn">02</div><div class="pci">📖</div><div class="pcs">Stage 02</div><h3 class="pct">Primary</h3><p class="pcg">Class I to V</p><div class="pctags"><span class="pctag">Foundational</span><span class="pctag">Inquiry</span><span class="pctag">STEAM</span></div></div>
+      <div class="pc"><div class="pcn">03</div><div class="pci">🔭</div><div class="pcs">Stage 03</div><h3 class="pct">Middle School</h3><p class="pcg">Class VI to VIII</p><div class="pctags"><span class="pctag">Critical Thinking</span><span class="pctag">Leadership</span><span class="pctag">Labs</span></div></div>
+      <div class="pc"><div class="pcn">04</div><div class="pci">🎓</div><div class="pcs">Stages 04 &amp; 05</div><h3 class="pct">Secondary &amp; Senior</h3><p class="pcg">Class IX to XII · CBSE</p><div class="pctags"><span class="pctag">Science</span><span class="pctag">Commerce</span><span class="pctag">Arts</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CO-CURRICULAR ═══ -->
+<section id="cocurricular">
+  <div class="container">
+    <div class="shead rev">
+      <span class="stag" style="color:var(--gold-l)">Beyond the Classroom</span>
+      <h2>Extraordinary Lives Begin<br>with Extraordinary Exposure</h2>
+      <p>We believe every child has a unique gift. Our programmes exist to find it, nurture it, and let it shine.</p>
+    </div>
+    <div class="acts rev">
+      <div class="act"><div class="act-i">🎭</div><h3>Performing Arts</h3><p>Theatre, music, dance, and public speaking — stages where shy students become stars and confident ones become performers.</p></div>
+      <div class="act"><div class="act-i">⚽</div><h3>Sports &amp; Athletics</h3><p>Football, kabaddi, athletics, chess — structured sports that build discipline, teamwork, and the grit to bounce back.</p></div>
+      <div class="act"><div class="act-i">🤖</div><h3>Science &amp; Tech Clubs</h3><p>Robotics, coding, science Olympiads, and innovation fairs keep students at the cutting edge of 21st-century thinking.</p></div>
+      <div class="act"><div class="act-i">🗣️</div><h3>Debate &amp; MUN</h3><p>Model United Nations and inter-school debates train students to think fast, speak clearly, and argue with grace.</p></div>
+      <div class="act"><div class="act-i">🖌️</div><h3>Visual Arts &amp; Craft</h3><p>Painting, pottery, digital design — creative expression is not an extra. It is central to who our students become.</p></div>
+      <div class="act"><div class="act-i">🏕️</div><h3>Adventure &amp; Field Trips</h3><p>Annual excursions, nature camps, and heritage tours bring learning to life and build memories that last forever.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INFRASTRUCTURE ═══ -->
+<section id="infrastructure">
+  <div class="container">
+    <div class="shead rev">
+      <span class="stag">Campus &amp; Infrastructure</span>
+      <h2>Spaces That Inspire<br>Great Things</h2>
+      <p>A modern learning environment — safe, stimulating, and designed to support every kind of learner.</p>
+    </div>
+    <div class="inflay rev">
+      <div class="inf big">
+        <!--
+        ┌─────────────────────────────────────────────────────────────────┐
+        │  IMAGE 4 OF 7 — INFRASTRUCTURE: MAIN CAMPUS (large tile)       │
+        │  File name : campus-main.jpg                                    │
+        │  Place in  : same folder as index.html                         │
+        │  Size      : ~1200×600 px (landscape), JPG                     │
+        │  Content   : Aerial or wide shot of main campus building/gate  │
+        └─────────────────────────────────────────────────────────────────┘
+        -->
+        <img src="campus-main.jpg" alt="Main Campus" onerror="this.style.display='none'">
+        <div class="infph ip1" id="infmain"><div class="pi">🏛️</div><div class="pt">Main Campus · Sawarubandh, Akhar</div></div>
+        <div class="infov"></div>
+        <div class="inflb"><h3>State-of-the-Art Campus</h3><p>Sawarubandh, Akhar, Ballia · Main Branch</p></div>
+      </div>
+      <!--
+      ┌──────────────────────────────────────────────────────────────────┐
+      │  IMAGES 5a–5d — INFRASTRUCTURE TILES (small, 4 tiles)           │
+      │  Place these files in the same folder as index.html:            │
+      │                                                                  │
+      │  lab-science.jpg   → Science lab (physics/chemistry/biology)    │
+      │  lab-computer.jpg  → Computer / digital learning lab            │
+      │  library.jpg       → Library / reading room / book shelves      │
+      │  sports.jpg        → Playground / sports ground / yoga area     │
+      │                                                                  │
+      │  Size for each: ~600×480 px (landscape), JPG                   │
+      │  Fallback: coloured gradient + emoji shown if file is missing   │
+      └──────────────────────────────────────────────────────────────────┘
+      -->
+      <div class="inf"><img src="lab-science.jpg" alt="Science Lab" onerror="this.style.display='none'"><div class="infph ip2"><div class="pi">🔬</div><div class="pt">Science Labs</div></div><div class="infov"></div><div class="inflb"><h3>Science Laboratories</h3><p>Physics · Chemistry · Biology</p></div></div>
+      <div class="inf"><img src="lab-computer.jpg" alt="Computer Lab" onerror="this.style.display='none'"><div class="infph ip3"><div class="pi">💻</div><div class="pt">Computer Lab</div></div><div class="infov"></div><div class="inflb"><h3>Digital Learning Lab</h3><p>Smart Boards · High-Speed WiFi</p></div></div>
+      <div class="inf"><img src="library.jpg" alt="Library" onerror="this.style.display='none'"><div class="infph ip4"><div class="pi">📚</div><div class="pt">Library</div></div><div class="infov"></div><div class="inflb"><h3>Knowledge Centre</h3><p>5000+ Books · E-Learning</p></div></div>
+      <div class="inf"><img src="sports.jpg" alt="Sports" onerror="this.style.display='none'"><div class="infph ip5"><div class="pi">🏃</div><div class="pt">Sports</div></div><div class="infov"></div><div class="inflb"><h3>Sports Facilities</h3><p>Playground · Indoor · Yoga</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="shead rev"><span class="stag">Parent Stories</span><h2>What Families Say</h2><p>Real words from parents who trusted us with their most precious responsibility.</p></div>
+    <div class="tgrid rev">
+      <div class="tc"><div class="tstars">★★★★★</div><p>"My daughter was painfully shy. Two years at Radhakrishna Academy and she's now leading the debate team. I didn't just choose a school — I chose a transformation."</p><div class="tau"><div class="tav av1">P</div><div class="tnm"><strong>Priya Singh</strong><span>Parent · Class IX Student</span></div></div></div>
+      <div class="tc"><div class="tstars">★★★★★</div><p>"The teachers genuinely know each child. My son's passion for science was noticed and nurtured in ways I didn't expect from a school in Ballia. Excellent institution."</p><div class="tau"><div class="tav av2">R</div><div class="tnm"><strong>Ramesh Yadav</strong><span>Parent · Class XI Student</span></div></div></div>
+      <div class="tc"><div class="tstars">★★★★★</div><p>"Both my children study here. The infrastructure, the staff, and the values this school instils are exceptional. My kids look forward to going to school every day."</p><div class="tau"><div class="tav av3">A</div><div class="tnm"><strong>Anjali Dubey</strong><span>Parent · Two Students</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA BANNER ═══ -->
+<section id="ctabanner">
+  <div class="container">
+    <div class="ctai rev">
+      <span class="stag" style="color:rgba(255,255,255,.65)">Limited Seats Available</span>
+      <h2>Admissions Open<br>for 2026–27</h2>
+      <p>Give your child the environment where they don't just study — they thrive. Seats fill fast. Apply early.</p>
+      <div class="ctabtns">
+        <a href="#admissions" class="btn btn-ghost">Apply Now →</a>
+        <a href="tel:+917XXXXXXXXX" class="btn btn-white">📞 Call to Enquire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADMISSIONS ═══ -->
+<section id="admissions">
+  <div class="container">
+    <div class="admgrid">
+      <div class="admi rev">
+        <span class="stag">Admissions 2026–27</span>
+        <h2>The Best Decision<br>Starts Here</h2>
+        <p class="awi">Our admissions process is simple, transparent, and designed to help every family make a confident choice. We're not just selecting students — we're welcoming futures.</p>
+        <div class="steps">
+          <div class="step"><div class="stepn">1</div><div><h4>Submit Enquiry Form</h4><p>Fill in your child's details. Our team contacts you within 24 hours.</p></div></div>
+          <div class="step"><div class="stepn">2</div><div><h4>Campus Visit &amp; Interaction</h4><p>Tour our facilities and meet our faculty in person, at your convenience.</p></div></div>
+          <div class="step"><div class="stepn">3</div><div><h4>Admission &amp; Welcome</h4><p>Complete documentation and fee payment. Your child's journey begins.</p></div></div>
+        </div>
+      </div>
+      <div class="rev d2">
+        <div class="fcard">
+          <h3>Admission Enquiry</h3>
+          <p class="fsub">We'll get back to you within 24 hours.</p>
+          <div class="frow">
+            <div class="fg"><label>Parent Name</label><input type="text" placeholder="Your full name"></div>
+            <div class="fg"><label>Mobile Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+          </div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+          <div class="frow">
+            <div class="fg"><label>Student Name</label><input type="text" placeholder="Child's full name"></div>
+            <div class="fg"><label>Applying for Class</label>
+              <select><option value="">Select Class</option><option>Nursery</option><option>LKG / UKG</option><option>Class I–V (Primary)</option><option>Class VI–VIII (Middle)</option><option>Class IX–X (Secondary)</option><option>Class XI–XII (Senior Secondary)</option></select>
+            </div>
+          </div>
+          <div class="fg"><label>Branch Preference</label>
+            <select><option value="">Select Branch</option><option>Main Campus — Sawarubandh, Akhar</option><option>City Branch — Japlinganj, Ballia</option></select>
+          </div>
+          <div class="fg"><label>Message (Optional)</label><textarea placeholder="Any questions or specific requirements..."></textarea></div>
+          <button class="fsub2" onclick="submitForm(event)">Submit Enquiry →</button>
+          <p class="fnote">🔒 Your information is completely private. We never share your data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EVENTS ═══ -->
+<section id="events">
+  <div class="container">
+    <div class="shead rev"><span class="stag">Events &amp; Achievements</span><h2>Where Life Happens,<br>Not Just Learning</h2><p>Our calendar is as rich as our curriculum. Every event is an opportunity to shine.</p></div>
+    <div class="evgrid rev">
+      <div class="evc"><div class="evt et1"><div class="evdt"><div class="d">15</div><div class="m">Aug</div></div>🇮🇳</div><div class="evb"><div class="evtype">Annual Celebration</div><h3>Independence Day</h3><p>Flag hoisting, student performances, and a parade that fills every heart with pride across both campuses.</p></div></div>
+      <div class="evc"><div class="evt et2"><div class="evdt"><div class="d">22</div><div class="m">Jan</div></div>🏆</div><div class="evb"><div class="evtype">Achievement</div><h3>District Science Olympiad — 1st Place</h3><p>Our Class X students claimed gold at the district-level Olympiad, competing against 38 schools across Ballia.</p></div></div>
+      <div class="evc"><div class="evt et3"><div class="evdt"><div class="d">10</div><div class="m">Nov</div></div>🎭</div><div class="evb"><div class="evtype">Annual Function</div><h3>Annual Day — "Roots &amp; Wings"</h3><p>A spectacular celebration of music, dance, drama, and student achievements across all programmes.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY + UPLOAD ═══ -->
+<section id="gallery">
+  <div class="container">
+    <div class="shead rev">
+      <span class="stag">School Gallery</span>
+      <h2>Life at Radhakrishna Academy</h2>
+      <p>Moments that capture the spirit of our students, campus, and community.</p>
+    </div>
+
+    <!-- Upload Manager -->
+    <div class="upanel rev">
+      <div class="uptitle">
+        📸 Add Your School Photos
+        <span class="ubadge">Click any slot below to upload an image</span>
+      </div>
+      <div class="uslots">
+        <div class="uslot" id="slot0"><input type="file" accept="image/*" onchange="loadImg(event,0)"><div class="upreview"><div class="ui">🏫</div><div class="ut">Campus</div></div><button class="srm" onclick="rmImg(0,event)">✕</button></div>
+        <div class="uslot" id="slot1"><input type="file" accept="image/*" onchange="loadImg(event,1)"><div class="upreview"><div class="ui">👩‍🎓</div><div class="ut">Students</div></div><button class="srm" onclick="rmImg(1,event)">✕</button></div>
+        <div class="uslot" id="slot2"><input type="file" accept="image/*" onchange="loadImg(event,2)"><div class="upreview"><div class="ui">🔬</div><div class="ut">Lab</div></div><button class="srm" onclick="rmImg(2,event)">✕</button></div>
+        <div class="uslot" id="slot3"><input type="file" accept="image/*" onchange="loadImg(event,3)"><div class="upreview"><div class="ui">⚽</div><div class="ut">Sports</div></div><button class="srm" onclick="rmImg(3,event)">✕</button></div>
+        <div class="uslot" id="slot4"><input type="file" accept="image/*" onchange="loadImg(event,4)"><div class="upreview"><div class="ui">🎭</div><div class="ut">Events</div></div><button class="srm" onclick="rmImg(4,event)">✕</button></div>
+      </div>
+    </div>
+
+    <!-- Gallery grid -->
+    <!--
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │  IMAGE 6 OF 7 — GALLERY (6 photo slots)                             │
+    │                                                                      │
+    │  OPTION A (Recommended for deployment): Replace src="" below with   │
+    │  your actual image filenames and remove the upload panel above.     │
+    │                                                                      │
+    │  File names (place in same folder as index.html):                   │
+    │  gallery-1.jpg → Main/large photo (campus overview, students)       │
+    │  gallery-2.jpg → Students / classroom scene                         │
+    │  gallery-3.jpg → Lab / science activity                             │
+    │  gallery-4.jpg → Sports / outdoor event                             │
+    │  gallery-5.jpg → Cultural event / annual day / performance          │
+    │  gallery-6.jpg → Any additional campus or activity photo            │
+    │                                                                      │
+    │  Size: ~800×600 px each, JPG. gallery-1.jpg can be wider (1200px) │
+    │  Fallback: coloured tile with emoji shown if image is missing.      │
+    │                                                                      │
+    │  OPTION B (Live upload): Use the upload slots above — visitors can  │
+    │  upload images from their device (session only, not saved).         │
+    └──────────────────────────────────────────────────────────────────────┘
+    -->
+    <div class="ggrid rev">
+      <div class="gi gbig" id="gi0"><img id="gimg0" src="gallery-1.jpg" alt="Campus" onerror="this.style.display='none'"><div class="giph gp1" id="gph0">🏫</div><div class="giov">🔍</div></div>
+      <div class="gi" id="gi1"><img id="gimg1" src="gallery-2.jpg" alt="Students" onerror="this.style.display='none'"><div class="giph gp2" id="gph1">👩‍🎓</div><div class="giov">🔍</div></div>
+      <div class="gi" id="gi2"><img id="gimg2" src="gallery-3.jpg" alt="Lab" onerror="this.style.display='none'"><div class="giph gp3" id="gph2">🔬</div><div class="giov">🔍</div></div>
+      <div class="gi" id="gi3"><img id="gimg3" src="gallery-4.jpg" alt="Sports" onerror="this.style.display='none'"><div class="giph gp4" id="gph3">⚽</div><div class="giov">🔍</div></div>
+      <div class="gi" id="gi4"><img id="gimg4" src="gallery-5.jpg" alt="Events" onerror="this.style.display='none'"><div class="giph gp5" id="gph4">🎭</div><div class="giov">🔍</div></div>
+      <div class="gi"><img src="gallery-6.jpg" alt="Gallery" onerror="this.style.display='none'"><div class="giph gp6">🎨</div><div class="giov">🔍</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="container">
+    <div class="cgrid">
+      <div class="cinfo rev">
+        <span class="stag">Get in Touch</span>
+        <h2>We're Here<br>for Your Family</h2>
+        <p class="ci2">Visit us, call us, or drop a message. Our admissions team is always ready to answer your questions with care and honesty.</p>
+        <div class="bcard"><div class="btag bmain">Main Campus</div><h4>Sawarubandh, Akhar — Ballia</h4><div class="cdet"><span class="cci">📍</span><span>Sawarubandh, Akhar, Ballia, Uttar Pradesh — 277001</span></div><div class="cdet"><span class="cci">📞</span><span>+91 7XXX XXX XXX</span></div><div class="cdet"><span class="cci">✉️</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3b52555d547b495a5f535a5049524853555a5a585a5f5e5642155e5f4e155255">[email&#160;protected]</a></span></div><div class="cdet"><span class="cci">🕐</span><span>Monday – Saturday: 8:00 AM – 4:00 PM</span></div></div>
+        <div class="bcard"><div class="btag bcity">City Branch</div><h4>Japlinganj, Ballia</h4><div class="cdet"><span class="cci">📍</span><span>Japlinganj, Ballia, Uttar Pradesh</span></div><div class="cdet"><span class="cci">📞</span><span>+91 7XXX XXX XXX</span></div><div class="cdet"><span class="cci">✉️</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="07646e737e477566636f666c756e746f696666646663626a7e29626372296e69">[email&#160;protected]</a></span></div></div>
+      </div>
+      <div class="rev d2">
+        <div class="mbox"><div class="mi">🗺️</div><h3>Find Us in Ballia</h3><p>Two campuses, both in great locations</p><p style="font-size:13px;color:rgba(255,255,255,.42)">Sawarubandh, Akhar &amp; Japlinganj</p><a href="https://maps.google.com/?q=Ballia+UP" target="_blank" rel="noopener" class="btn btn-ghost" style="margin-top:20px">Open in Google Maps →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="fgrid">
+      <div class="fbrand">
+        <div class="flogo">
+          <img src="logo.png" alt="Radhakrishna Academy" class="flogo-mark"
+               onerror="this.style.display='none';document.getElementById('flogofall').style.display='flex'">
+          <div class="flogo-mark-fall" id="flogofall">RA</div>
+          <img src="school-name.png" alt="Radhakrishna Academy" class="flogo-name"
+               onerror="this.style.display='none';document.getElementById('fnamefallback').style.display='block'">
+          <div class="flogo-name-fall" id="fnamefallback">Radhakrishna Academy</div>
+        </div>
+        <p>A CBSE-affiliated K–12 Senior Secondary School in Ballia, UP. Building confident, capable, and compassionate young people.</p>
+        <p class="fmotto">"Character · Culture · Conscience · Literacy for All"</p>
+        <div class="fsoc"><a href="#" title="Facebook">f</a><a href="#" title="Instagram">📸</a><a href="#" title="YouTube">▶</a><a href="#" title="WhatsApp">💬</a></div>
+      </div>
+      <div class="fcol"><h5>Quick Links</h5><ul><li><a href="about.html">About Us</a></li><li><a href="#academics">Academics</a></li><li><a href="#cocurricular">Co-Curricular</a></li><li><a href="#infrastructure">Infrastructure</a></li><li><a href="#events">Events</a></li><li><a href="#admissions">Admissions</a></li></ul></div>
+      <div class="fcol"><h5>Academics</h5><ul><li><a href="#academics">Pre-Primary</a></li><li><a href="#academics">Primary (I–V)</a></li><li><a href="#academics">Middle (VI–VIII)</a></li><li><a href="#academics">Secondary (IX–X)</a></li><li><a href="#academics">Senior Sec (XI–XII)</a></li></ul></div>
+      <div class="fcol"><h5>Contact</h5><ul><li><a href="#">📍 Akhar, Ballia (Main)</a></li><li><a href="#">📍 Japlinganj, Ballia</a></li><li><a href="tel:+917XXXXXXXXX">📞 +91 7XXX XXX XXX</a></li><li><a href="/cdn-cgi/l/email-protection#98f1f6fef7d8eaf9fcf0f9f3eaf1ebf0f6f9f9fbf9fcfdf5e1b6fdfcedb6f1f6">✉ Email Us</a></li><li><a href="#admissions" style="color:var(--crimson);font-weight:600">→ Apply Now</a></li></ul></div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Radhakrishna Academy. All rights reserved.</span>
+      <span style="display:flex;align-items:center;gap:10px"><span class="cbsepill">CBSE Affiliated</span>Ballia, Uttar Pradesh</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ WHATSAPP ═══ -->
+<a href="https://wa.me/917XXXXXXXXX?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20admissions%20at%20Radhakrishna%20Academy%2C%20Ballia." class="wa" target="_blank" rel="noopener">
+  <div class="waring"></div>
+  <span class="watip">Chat with us</span>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+/* ── Video mute toggle (only relevant once hero-video.mp4 is placed in folder) ── */
+function toggleMute(){
+  var vid = document.getElementById('heroBgVideo');
+  var btn = document.getElementById('hvidMute');
+  if(!vid || !btn) return;
+  vid.muted = !vid.muted;
+  btn.textContent = vid.muted ? '🔇' : '🔊';
+  btn.style.display = 'flex';
+}
+/* Show mute button once video starts playing */
+(function(){
+  var vid = document.getElementById('heroBgVideo');
+  if(!vid) return;
+  vid.addEventListener('playing', function(){
+    var btn = document.getElementById('hvidMute');
+    if(btn) btn.style.display = 'flex';
+  });
+})();
+
+/* ── Navbar scroll ── */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60),{passive:true});
+
+/* ── Mobile menu ── */
+function toggleNav(){
+  const m=document.getElementById('mmenu'),h=document.getElementById('ham');
+  const o=m.classList.toggle('open');h.classList.toggle('open',o);
+}
+function closeNav(){
+  document.getElementById('mmenu').classList.remove('open');
+  document.getElementById('ham').classList.remove('open');
+}
+
+/* ── Active link ── */
+const secs=document.querySelectorAll('section[id]');
+const navAs=document.querySelectorAll('.nlinks a');
+window.addEventListener('scroll',()=>{
+  let c='';
+  secs.forEach(s=>{if(scrollY>=s.offsetTop-140)c=s.id});
+  navAs.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+c)a.classList.add('active')});
+},{passive:true});
+
+/* ── Reveal animation (FIXED) ── */
+const revObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('on');
+      revObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.rev').forEach(el => revObs.observe(el));
+
+/* ── Stagger grids (FIXED) ── */
+const staggerSels = ['.diffs','.acts','.tgrid','.evgrid','.pathway'];
+staggerSels.forEach(sel => {
+  document.querySelectorAll(sel).forEach(el => {
+    const obs = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        Array.from(el.children).forEach((ch, i) => {
+          ch.style.opacity = '0';
+          ch.style.transform = 'translateY(20px)';
+          setTimeout(() => {
+            ch.style.transition = 'opacity .5s ease, transform .5s ease';
+            ch.style.opacity = '1';
+            ch.style.transform = 'translateY(0)';
+          }, i * 85 + 80);
+        });
+        obs.unobserve(el);
+      }
+    }, { threshold: 0.08 });
+    obs.observe(el);
+  });
+});
+
+/* ── Form submit ── */
+function submitForm(e){
+  const b=e.target;
+  b.textContent='✅ Submitted! We\'ll call you within 24 hours.';
+  b.style.background='#2d5a2d';b.disabled=true;
+  setTimeout(()=>{b.textContent='Submit Enquiry →';b.style.background='';b.disabled=false},5000);
+}
+
+/* ── Gallery upload ── */
+function loadImg(ev,idx){
+  const f=ev.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=e=>{
+    const src=e.target.result;
+    // Slot thumbnail
+    const slot=document.getElementById('slot'+idx);
+    let si=slot.querySelector('.simg');
+    if(!si){si=document.createElement('img');si.className='simg';slot.appendChild(si)}
+    si.src=src;
+    // Gallery grid
+    const gi=document.getElementById('gimg'+idx);
+    const gp=document.getElementById('gph'+idx);
+    if(gi){gi.src=src;gi.style.display='block'}
+    if(gp){gp.style.display='none'}
+  };
+  rd.readAsDataURL(f);
+}
+function rmImg(idx,e){
+  e.stopPropagation();
+  const slot=document.getElementById('slot'+idx);
+  const si=slot.querySelector('.simg');if(si)si.remove();
+  const inp=slot.querySelector('input');if(inp)inp.value='';
+  const gi=document.getElementById('gimg'+idx);
+  const gp=document.getElementById('gph'+idx);
+  if(gi){gi.src='';gi.style.display='none'}
+  if(gp)gp.style.display='flex';
+}
+
+/* ── Auto-show gallery images that loaded successfully ── */
+(function(){
+  var galleryImages = ['gallery-1.jpg','gallery-2.jpg','gallery-3.jpg','gallery-4.jpg','gallery-5.jpg'];
+  galleryImages.forEach(function(src, idx){
+    var img = document.getElementById('gimg'+idx);
+    var ph  = document.getElementById('gph'+idx);
+    if(!img) return;
+    if(img.complete && img.naturalWidth > 0){
+      if(ph) ph.style.display='none';
+      img.style.display='block';
+    } else {
+      img.addEventListener('load', function(){
+        if(ph) ph.style.display='none';
+        img.style.display='block';
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

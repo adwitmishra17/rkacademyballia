@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About Us – Radhakrishna Academy, Ballia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#1b3d1b;--forest-mid:#2d5a2d;--crimson:#c0000c;--crimson-h:#8a0008;
+  --gold:#c9a227;--gold-l:#e8c254;--cream:#faf7f0;--white:#fff;
+  --dark:#0e1a0e;--mid:#5a6e5a;--light:#f4f4ef;--border:#ddd8cc;
+  --sh:0 8px 36px rgba(0,0,0,.12);--shl:0 20px 60px rgba(0,0,0,.18);--r:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);background:var(--white);overflow-x:hidden;line-height:1.6}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.13}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.stag{font-size:10.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--crimson);display:inline-flex;align-items:center;gap:8px;margin-bottom:16px}
+.stag::before{content:'';width:22px;height:2px;background:var(--crimson);display:inline-block}
+.shead{text-align:center;margin-bottom:54px}
+.shead h2{font-size:clamp(27px,3.5vw,43px);color:var(--forest);margin-bottom:13px}
+.shead p{font-size:16px;color:var(--mid);max-width:530px;margin:0 auto;line-height:1.75}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:6px;font-size:13.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;transition:all .25s;border:2px solid transparent;white-space:nowrap;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}.btn-ghost:hover{background:#fff;color:var(--dark);border-color:#fff}
+
+/* NAVBAR */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:box-shadow .3s}
+.nstrip{background:var(--forest);padding:7px 0;font-size:11.5px;color:rgba(255,255,255,.68)}
+.nstrip .ni{display:flex;justify-content:space-between;align-items:center}
+.nstrip a{color:rgba(255,255,255,.68);margin-left:18px;transition:color .2s}.nstrip a:hover{color:#fff}
+.nbadge{background:var(--crimson);color:#fff;padding:2px 10px;border-radius:50px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.nbar{background:#fff;border-bottom:1px solid var(--border)}
+.ninner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.nbrand{display:flex;align-items:center;gap:12px}
+.nlogo{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2.5px solid var(--forest);flex-shrink:0}
+.nlogofall{width:54px;height:54px;border-radius:50%;background:var(--forest);color:#fff;display:none;align-items:center;justify-content:center;font-size:18px;font-weight:800;font-family:'Playfair Display',serif;flex-shrink:0}
+.nname-img{height:36px;width:auto;max-width:220px;object-fit:contain;display:block}
+.btext .bn{font-family:'Playfair Display',serif;font-weight:900;font-size:16px;color:var(--forest);line-height:1.1}
+.btext .bs{font-size:9.5px;color:var(--mid);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.nlinks{display:flex;align-items:center;gap:2px}
+.nlinks a{padding:8px 12px;font-size:13px;font-weight:500;color:var(--dark);border-radius:6px;transition:all .2s}
+.nlinks a:hover{color:var(--forest);background:var(--light)}
+.nlinks a.active{color:var(--crimson);font-weight:600;background:var(--light)}
+.napply{background:var(--crimson)!important;color:#fff!important;margin-left:6px;font-weight:700!important}.napply:hover{background:var(--crimson-h)!important}
+.ham{display:none;background:none;border:none;padding:6px;cursor:pointer;border-radius:6px}
+.ham span{display:block;width:23px;height:2px;background:var(--dark);margin:5px 0;transition:all .3s;border-radius:2px}
+.ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.ham.open span:nth-child(2){opacity:0}
+.ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu{display:none;background:#fff;max-height:0;overflow:hidden;transition:max-height .4s,padding .3s;border-top:1px solid var(--border)}
+.mmenu.open{max-height:500px;padding:12px 0 20px;display:block}
+.mmenu a{display:block;padding:13px 24px;font-size:15px;font-weight:500;color:var(--dark);border-bottom:1px solid var(--border);transition:background .2s}
+.mmenu a:hover{background:var(--light)}
+.mmenu .mapply{color:var(--crimson);font-weight:700;border:none;margin:12px 24px 0;border-radius:6px;background:var(--cream)}
+#nav.scrolled .nbar{box-shadow:0 4px 20px rgba(0,0,0,.1)}
+
+/* PAGE BANNER */
+.page-banner{background:linear-gradient(135deg,#0c1f0d 0%,var(--forest) 50%,#192e0a 100%);padding:148px 0 64px;position:relative;overflow:hidden}
+.page-banner::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:28px 28px}
+.page-banner::after{content:'ABOUT';font-family:'Bebas Neue';font-size:220px;color:rgba(255,255,255,.04);position:absolute;right:-10px;bottom:-30px;line-height:1;pointer-events:none}
+.banner-inner{position:relative;z-index:2}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.45);margin-bottom:16px}
+.breadcrumb a{color:rgba(255,255,255,.45);transition:color .2s}.breadcrumb a:hover{color:var(--gold-l)}
+.breadcrumb span{color:rgba(255,255,255,.25)}
+.banner-inner h1{font-size:clamp(34px,5vw,62px);color:#fff;margin-bottom:14px}
+.banner-inner h1 em{font-style:normal;color:var(--gold)}
+.banner-inner p{font-size:16px;color:rgba(255,255,255,.58);max-width:480px;line-height:1.75}
+
+/* REVEAL — starts visible, only animates when JS is ready */
+body.js-ready .rev{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+body.js-ready .rev.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* OUR STORY */
+#story{padding:100px 0;background:var(--cream)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.story-copy h2{font-size:clamp(28px,3.2vw,42px);color:var(--forest);margin-bottom:20px}
+.story-copy p{font-size:15.5px;color:var(--mid);line-height:1.85;margin-bottom:18px}
+.story-visual{position:relative}
+.story-img-wrap{border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shl);position:relative;background:linear-gradient(135deg,#1b3d1b,#3d7a3d)}
+.story-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.story-img-wrap .sov{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,31,13,.5) 0%,transparent 50%)}
+.story-img-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.story-img-ph span{font-size:52px;opacity:.3}
+.story-img-ph p{font-size:11px;color:rgba(255,255,255,.3);letter-spacing:.14em;text-transform:uppercase}
+.story-founded{position:absolute;top:-20px;right:-20px;background:var(--crimson);border-radius:16px;padding:22px 20px;text-align:center;box-shadow:var(--sh);min-width:110px}
+.story-founded .sf-n{font-family:'Bebas Neue';font-size:46px;line-height:1;color:#fff}
+.story-founded .sf-l{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:4px}
+.story-milestone{display:flex;flex-direction:column;margin-top:32px}
+.milestone{display:flex;gap:18px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border)}
+.milestone:last-child{border:none}
+.ms-yr{font-family:'Bebas Neue';font-size:22px;color:var(--crimson);min-width:52px;line-height:1.2;padding-top:2px}
+.ms-text h4{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:3px;font-family:'DM Sans',sans-serif}
+.ms-text p{font-size:13px;color:var(--mid);line-height:1.55}
+
+/* VISION MISSION */
+#vision{padding:96px 0;background:#fff}
+.vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.vm-card{border-radius:22px;padding:44px 40px;position:relative;overflow:hidden}
+.vm-card.vc-vision{background:linear-gradient(145deg,var(--forest),#2d5a2d)}
+.vm-card.vc-mission{background:linear-gradient(145deg,#3d1b1b,var(--crimson-h))}
+.vm-card::before{font-family:'Bebas Neue';font-size:160px;position:absolute;right:-5px;bottom:-25px;opacity:.06;line-height:1;color:#fff;pointer-events:none}
+.vm-card.vc-vision::before{content:'VISION'}
+.vm-card.vc-mission::before{content:'MISSION'}
+.vm-icon{font-size:38px;margin-bottom:18px}
+.vm-label{font-size:10px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:10px}
+.vm-card h3{font-size:clamp(19px,2vw,26px);color:#fff;margin-bottom:14px;line-height:1.3}
+.vm-card p{font-size:14.5px;color:rgba(255,255,255,.65);line-height:1.8}
+.vm-values{background:var(--cream);border-radius:22px;padding:44px 40px;margin-top:28px}
+.vm-values h3{font-size:clamp(20px,2.2vw,28px);color:var(--forest);margin-bottom:28px}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.val{text-align:center;padding:24px 16px;background:#fff;border-radius:var(--r);border:1px solid var(--border);transition:all .25s}
+.val:hover{box-shadow:var(--sh);transform:translateY(-4px);border-color:transparent}
+.val .vi{font-size:28px;margin-bottom:10px}
+.val h4{font-size:14px;font-weight:700;color:var(--forest);margin-bottom:5px;font-family:'DM Sans',sans-serif}
+.val p{font-size:12px;color:var(--mid);line-height:1.55}
+
+/* PRINCIPAL */
+#principal{padding:100px 0;background:var(--forest);position:relative;overflow:hidden}
+#principal::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.025) 1px,transparent 1px);background-size:32px 32px}
+.pm-grid{display:grid;grid-template-columns:360px 1fr;gap:72px;align-items:start;position:relative;z-index:2}
+.pm-photo-wrap{position:relative}
+.pm-photo{border-radius:22px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 30px 80px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+.pm-photo img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.pm-fallback{min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;border:1.5px dashed rgba(255,255,255,.2);border-radius:22px}
+.pm-fallback .pf-icon{font-size:56px;opacity:.28}
+.pm-fallback .pf-text{font-size:11px;color:rgba(255,255,255,.28);letter-spacing:.1em;text-transform:uppercase;text-align:center;line-height:1.9}
+.pm-badge{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--dark);border-radius:50px;padding:8px 20px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 24px rgba(201,162,39,.4)}
+.pm-content{padding-top:8px}
+.pm-content .stag{color:var(--gold-l)}.pm-content .stag::before{background:var(--gold)}
+.pm-content h2{font-size:clamp(26px,3vw,38px);color:#fff;margin-bottom:24px}
+.pm-quote{border-left:3px solid var(--gold);padding-left:24px;margin-bottom:28px}
+.pm-quote blockquote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(16px,1.8vw,20px);color:rgba(255,255,255,.9);line-height:1.7}
+.pm-body p{font-size:15px;color:rgba(255,255,255,.6);line-height:1.85;margin-bottom:16px}
+.pm-body p:last-child{margin-bottom:0}
+.pm-sig{margin-top:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1)}
+.pm-sig strong{display:block;font-size:16px;color:#fff;font-family:'Playfair Display',serif;margin-bottom:4px}
+.pm-sig span{font-size:12px;color:rgba(255,255,255,.42);letter-spacing:.1em;text-transform:uppercase}
+
+/* FACULTY */
+#faculty{padding:100px 0;background:var(--light)}
+.faculty-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.fc{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.07);transition:all .3s;border:1px solid var(--border)}
+.fc:hover{transform:translateY(-8px);box-shadow:var(--shl);border-color:transparent}
+.fc-photo{aspect-ratio:3/4;position:relative;background:var(--light);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fc-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s}
+.fc:hover .fc-photo img{transform:scale(1.05)}
+.fp-init{width:68px;height:68px;border-radius:50%;background:var(--forest);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;font-family:'Playfair Display',serif;z-index:1}
+.fc-body{padding:20px}
+.fc-dept{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--crimson);margin-bottom:6px}
+.fc-body h4{font-size:15px;color:var(--dark);margin-bottom:4px;font-family:'DM Sans',sans-serif;font-weight:700}
+.fc-body p{font-size:12.5px;color:var(--mid);line-height:1.55}
+.fc-exp{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;color:var(--forest);background:var(--light);padding:3px 10px;border-radius:50px}
+
+/* ACHIEVEMENTS */
+#achievements{padding:100px 0;background:#fff}
+.ach-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:56px}
+.ach-stat{text-align:center;padding:36px 20px;background:var(--cream);border-radius:20px;border:1px solid var(--border);transition:all .3s}
+.ach-stat:hover{box-shadow:var(--sh);transform:translateY(-4px)}
+.ach-stat .an{font-family:'Bebas Neue';font-size:58px;color:var(--forest);line-height:1}
+.ach-stat .an span{color:var(--crimson)}
+.ach-stat .al{font-size:13px;color:var(--mid);margin-top:6px}
+.ach-list{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ach-item{display:flex;align-items:flex-start;gap:18px;padding:24px;background:var(--cream);border-radius:var(--r);border:1px solid var(--border);transition:all .3s}
+.ach-item:hover{box-shadow:var(--sh);border-color:transparent;transform:translateX(5px)}
+.ach-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.ai-gold{background:rgba(201,162,39,.15)}.ai-green{background:rgba(27,61,27,.1)}.ai-red{background:rgba(192,0,12,.1)}
+.ach-text h4{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:5px;font-family:'DM Sans',sans-serif}
+.ach-text p{font-size:13px;color:var(--mid);line-height:1.6}
+.ach-year{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;color:var(--crimson);background:rgba(192,0,12,.08);padding:2px 10px;border-radius:50px}
+
+/* CTA STRIP */
+.cta-strip{background:linear-gradient(135deg,var(--crimson),#8a0008);padding:72px 0;text-align:center;position:relative;overflow:hidden}
+.cta-strip::before{content:'2026–27';font-family:'Bebas Neue';font-size:200px;color:rgba(255,255,255,.05);position:absolute;right:-10px;top:50%;transform:translateY(-50%);line-height:1;pointer-events:none}
+.cta-strip-inner{position:relative;z-index:2}
+.cta-strip h2{font-size:clamp(26px,3.8vw,46px);color:#fff;margin-bottom:12px}
+.cta-strip p{font-size:16px;color:rgba(255,255,255,.7);margin-bottom:30px}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ── FOOTER (slim) ──
+   Uses logo.png + school-name.png — same files as the top navbar.
+   fsbrand is a flex row; flogo-mark is the circular logo;
+   flogo-name is the school name image shown beside it.                */
+footer{background:var(--dark);padding:48px 0 0}
+.fslim{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.07)}
+.fsbrand{display:flex;flex-direction:row;align-items:center;gap:13px;margin-bottom:16px}
+.flogo-mark{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.2);flex-shrink:0;display:block}
+.flogo-mark-fall{width:44px;height:44px;border-radius:50%;background:var(--forest-mid);color:#fff;display:none;align-items:center;justify-content:center;font-size:15px;font-weight:800;font-family:'Playfair Display',serif;flex-shrink:0;border:2px solid rgba(255,255,255,.2)}
+.flogo-name{height:30px;width:auto;max-width:180px;object-fit:contain;display:block}
+.flogo-name-fall{font-family:'Playfair Display',serif;font-size:15.5px;color:#fff;font-weight:700;line-height:1.2;display:none}
+.fs-desc{font-size:13px;color:rgba(255,255,255,.42);line-height:1.8;margin-bottom:16px}
+.fsoc{display:flex;gap:9px}
+.fsoc a{width:32px;height:32px;border-radius:7px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s}
+.fsoc a:hover{background:var(--forest);color:#fff}
+.fcol h5{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:14px;font-family:'DM Sans',sans-serif}
+.fcol ul{list-style:none}
+.fcol ul li{margin-bottom:8px}
+.fcol ul li a{font-size:13px;color:rgba(255,255,255,.42);transition:color .2s}
+.fcol ul li a:hover{color:#fff}
+.fbot{padding:18px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.28)}
+.cbsepill{background:var(--forest);color:rgba(255,255,255,.78);padding:3px 11px;border-radius:50px;font-size:10.5px;font-weight:700;letter-spacing:.06em}
+
+/* WHATSAPP */
+.wa{position:fixed;bottom:26px;right:26px;z-index:999;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(37,211,102,.45);cursor:pointer;transition:transform .3s;text-decoration:none}
+.wa:hover{transform:scale(1.12)}.wa svg{width:28px;height:28px;fill:#fff}
+.waring{position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(37,211,102,.5);animation:wap 2.2s ease infinite}
+@keyframes wap{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+.watip{position:absolute;right:64px;background:var(--dark);color:#fff;padding:7px 13px;border-radius:7px;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s;font-family:'DM Sans',sans-serif}
+.wa:hover .watip{opacity:1}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .story-grid{grid-template-columns:1fr}.story-visual{display:none}
+  .pm-grid{grid-template-columns:260px 1fr;gap:48px}
+  .faculty-grid{grid-template-columns:repeat(3,1fr)}
+  .values-grid{grid-template-columns:repeat(2,1fr)}
+  .fslim{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nlinks,.nstrip{display:none}.ham{display:block}
+  .page-banner{padding:120px 0 48px}
+  .vm-grid{grid-template-columns:1fr}
+  .pm-grid{grid-template-columns:1fr}.pm-photo-wrap{max-width:300px;margin:0 auto}
+  .faculty-grid{grid-template-columns:repeat(2,1fr)}
+  .ach-stats{grid-template-columns:repeat(2,1fr)}.ach-list{grid-template-columns:1fr}
+  .cta-btns{flex-direction:column;align-items:center}
+  .fslim{grid-template-columns:1fr}.fbot{flex-direction:column;text-align:center}
+  [id]{scroll-margin-top:88px}
+}
+@media(max-width:480px){
+  .faculty-grid{grid-template-columns:1fr 1fr}
+  .ach-stats{grid-template-columns:1fr 1fr}
+  .values-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <div class="nstrip">
+    <div class="container ni">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span class="nbadge">Admissions Open 2026–27</span>
+        <span>📍 Sawarubandh, Akhar &amp; Japlinganj, Ballia, UP</span>
+      </div>
+      <div>
+        <a href="mailto:info@radhakrishnaacademy.in">✉ info@radhakrishnaacademy.in</a>
+        <a href="tel:+917XXXXXXXXX">📞 +91-7XXX-XXX-XXX</a>
+      </div>
+    </div>
+  </div>
+  <div class="nbar">
+    <div class="container">
+      <div class="ninner">
+        <a href="index.html" class="nbrand">
+          <img src="logo.png" alt="Radhakrishna Academy" class="nlogo"
+            onerror="this.style.display='none';document.getElementById('nlogofall').style.display='flex'">
+          <div class="nlogofall" id="nlogofall">RA</div>
+          <img src="school-name.png" alt="Radhakrishna Academy" class="nname-img"
+               onerror="this.style.display='none';document.getElementById('nnamefallback').style.display='block'">
+          <div class="btext" id="nnamefallback" style="display:none">
+            <div class="bn">Radhakrishna Academy</div>
+            <div class="bs">CBSE Senior Secondary · Ballia, UP</div>
+          </div>
+        </a>
+        <div class="nlinks">
+          <a href="about.html" class="active">About</a>
+          <a href="academics.html">Academics</a>
+          <a href="index.html#cocurricular">Activities</a>
+          <a href="index.html#infrastructure">Campus</a>
+          <a href="index.html#events">Events</a>
+          <a href="index.html#gallery">Gallery</a>
+          <a href="contact.html">Contact</a>
+          <a href="admissions.html" class="napply">Apply Now →</a>
+        </div>
+        <button class="ham" id="ham" onclick="toggleNav()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <a href="about.html" onclick="closeNav()">About Us</a>
+    <a href="academics.html" onclick="closeNav()">Academics</a>
+    <a href="index.html#cocurricular" onclick="closeNav()">Co-Curricular</a>
+    <a href="index.html#infrastructure" onclick="closeNav()">Campus</a>
+    <a href="index.html#events" onclick="closeNav()">Events</a>
+    <a href="index.html#gallery" onclick="closeNav()">Gallery</a>
+    <a href="contact.html" onclick="closeNav()">Contact</a>
+    <a href="admissions.html" onclick="closeNav()" class="mapply">→ Apply for Admission 2026–27</a>
+  </div>
+</nav>
+
+<!-- PAGE BANNER -->
+<div class="page-banner">
+  <div class="container">
+    <div class="banner-inner">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span>›</span>
+        <span style="color:rgba(255,255,255,.7)">About Us</span>
+      </div>
+      <h1>Our Story,<em> Our Soul.</em></h1>
+      <p>Over 15 years of building young people who carry knowledge, character, and confidence into every room they enter.</p>
+    </div>
+  </div>
+</div>
+
+<!-- OUR STORY -->
+<section id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="rev">
+        <span class="stag">Our Story</span>
+        <h2>Rooted in Purpose,<br>Growing with Every Child</h2>
+        <p>Radhakrishna Academy was founded with a single, unshakeable belief: that every child in Ballia deserves the kind of education that was once only available in big cities. What began as a modest pre-primary school in Sawarubandh, Akhar has grown into a full K–12 institution serving over 1,200 students across two campuses.</p>
+        <p>We started not with infrastructure, but with intent — a group of educators who believed that truly great schooling is about forming character first, and results second. More than a decade later, that founding philosophy shapes everything we do, from how we run our classrooms to how we speak with parents.</p>
+        <p>Today, Radhakrishna Academy is one of Ballia's most trusted CBSE-affiliated schools — recognised not just for academic results, but for the quiet confidence our alumni carry into colleges, careers, and communities.</p>
+        <div class="story-milestone">
+          <div class="milestone"><div class="ms-yr">2010</div><div class="ms-text"><h4>Founded</h4><p>School established at Sawarubandh, Akhar with Pre-Primary &amp; Primary sections.</p></div></div>
+          <div class="milestone"><div class="ms-yr">2014</div><div class="ms-text"><h4>CBSE Affiliation</h4><p>Received CBSE affiliation, expanding to Secondary (Class IX–X).</p></div></div>
+          <div class="milestone"><div class="ms-yr">2018</div><div class="ms-text"><h4>Senior Secondary Wing</h4><p>Classes XI–XII launched. First board batch appeared.</p></div></div>
+          <div class="milestone"><div class="ms-yr">2022</div><div class="ms-text"><h4>Second Campus</h4><p>City branch opened at Japlinganj, Ballia.</p></div></div>
+          <div class="milestone"><div class="ms-yr">2026</div><div class="ms-text"><h4>Today</h4><p>1,200+ students, 80+ faculty, two campuses — and still growing.</p></div></div>
+        </div>
+      </div>
+      <div class="story-visual rev d2">
+        <!--
+        IMAGE: story-photo.jpg  |  ~800×1000px portrait  |  same folder as about.html
+        Content: Campus building, school gate, or a wide campus shot
+        -->
+        <div class="story-img-wrap">
+          <img src="story-photo.jpg" alt="Radhakrishna Academy Campus" onerror="this.style.display='none'">
+          <div class="story-img-ph"><span>🏫</span><p>story-photo.jpg</p></div>
+          <div class="sov"></div>
+        </div>
+        <div class="story-founded"><div class="sf-n">2010</div><div class="sf-l">Est.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION & MISSION -->
+<section id="vision">
+  <div class="container">
+    <div class="shead rev">
+      <span class="stag">Our Philosophy</span>
+      <h2>Vision, Mission &amp; Values</h2>
+      <p>The principles that guide every decision we make — from curriculum design to how we greet children at the gate every morning.</p>
+    </div>
+    <div class="vm-grid rev">
+      <div class="vm-card vc-vision">
+        <div class="vm-icon">🔭</div><div class="vm-label">Vision</div>
+        <h3>To be the school that proves excellence and values are not a trade-off.</h3>
+        <p>We envision a generation of young leaders from Ballia who are as capable as any student from any city in India — confident, curious, and deeply rooted in who they are.</p>
+      </div>
+      <div class="vm-card vc-mission">
+        <div class="vm-icon">🎯</div><div class="vm-label">Mission</div>
+        <h3>To nurture every child's unique potential through great teaching and real care.</h3>
+        <p>We exist to create an environment where every student discovers their strengths, builds honest character, and develops the courage to pursue a meaningful life.</p>
+      </div>
+    </div>
+    <div class="vm-values rev">
+      <h3>What We Stand For</h3>
+      <div class="values-grid">
+        <div class="val"><div class="vi">🌱</div><h4>Character First</h4><p>We build the person before the student. Results follow from who you are.</p></div>
+        <div class="val"><div class="vi">🤝</div><h4>Respect for All</h4><p>Every child, family, and colleague is treated with dignity.</p></div>
+        <div class="val"><div class="vi">💡</div><h4>Curiosity Over Rote</h4><p>We ask "why" before we answer "what." Thinking matters as much as knowing.</p></div>
+        <div class="val"><div class="vi">🇮🇳</div><h4>Indian at Heart</h4><p>We celebrate our roots while preparing students for a global world.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPAL'S MESSAGE -->
+<section id="principal">
+  <div class="container">
+    <div class="pm-grid">
+      <div class="pm-photo-wrap rev">
+        <!--
+        IMAGE: principal.jpg  |  ~600×800px portrait  |  same folder as about.html
+        Content: Professional headshot or formal portrait of the principal
+        -->
+        <div class="pm-photo">
+          <img src="principal.jpg" alt="Principal, Radhakrishna Academy"
+               onerror="this.style.display='none';document.getElementById('pm-ph').style.display='flex'">
+          <div class="pm-fallback" id="pm-ph">
+            <div class="pf-icon">👤</div>
+            <div class="pf-text">Add principal.jpg<br>to this folder</div>
+          </div>
+        </div>
+        <div class="pm-badge">Principal &amp; Founder</div>
+      </div>
+      <div class="pm-content rev d2">
+        <span class="stag">Principal's Message</span>
+        <h2>A Word from<br>Our Principal</h2>
+        <div class="pm-quote">
+          <blockquote>"Every child who walks through our gates carries a world of potential. Our only job is to make sure they believe it too."</blockquote>
+        </div>
+        <div class="pm-body">
+          <p>When we started Radhakrishna Academy, the question wasn't what subjects to teach — it was what kind of people we wanted our students to become. That question still drives every conversation in our staffroom, every lesson plan, every parent meeting.</p>
+          <p>We have watched children arrive nervous and hesitant, and leave as young people who speak with conviction, think with clarity, and act with integrity. That transformation — quiet but profound — is what keeps this institution going through every challenge.</p>
+          <p>To every parent who has chosen us: thank you for trusting us with the most important person in your life. We do not take that responsibility lightly.</p>
+        </div>
+        <div class="pm-sig">
+          <strong>[Principal's Name]</strong>
+          <span>Principal &amp; Founder · Radhakrishna Academy, Ballia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY -->
+<section id="faculty">
+  <div class="container">
+    <div class="shead rev">
+      <span class="stag">Our Team</span>
+      <h2>The Educators Behind<br>Every Success Story</h2>
+      <p>Experienced, passionate teachers who know their job goes far beyond delivering a syllabus.</p>
+    </div>
+    <!--
+    FACULTY PHOTOS: faculty-1.jpg through faculty-8.jpg
+    Size: ~400×533px each (portrait 3:4), JPG  |  same folder as about.html
+    Fallback: initials badge shown if image is missing
+    -->
+    <div class="faculty-grid">
+      <div class="fc rev"><div class="fc-photo"><img src="faculty-1.jpg" alt="" onerror="this.style.display='none'"><div class="fp-init">RA</div></div><div class="fc-body"><div class="fc-dept">Principal's Office</div><h4>[Principal's Name]</h4><p>M.Ed · 20+ years in education</p><span class="fc-exp">20+ Yrs</span></div></div>
+      <div class="fc rev d1"><div class="fc-photo"><img src="faculty-2.jpg" alt="" onerror="this.style.display='none'"><div class="fp-init">AM</div></div><div class="fc-body"><div class="fc-dept">Science</div><h4>[HOD Science Name]</h4><p>M.Sc Physics · B.Ed · Head of Science</p><span class="fc-exp">14 Yrs</span></div></div>
+      <div class="fc rev d2"><div class="fc-photo"><img src="faculty-3.jpg" alt="" onerror="this.style.display='none'"><div class="fp-init">PV</div></div><div class="fc-body"><div class="fc-dept">Mathematics</div><h4>[Maths Teacher Name]</h4><p>M.Sc Maths · B.Ed · Senior Faculty</p><span class="fc-exp">11 Yrs</span></div></div>
+      <div class="fc rev d3"><div class="fc-photo"><img src="faculty-4.jpg" alt="" onerror="this.style.display='none'"><div class="fp-init">SK</div></div><div class="fc-body"><div class="fc-dept">English &amp; Languages</div><h4>[English Teacher Name]</h4><p>M.A English · B.Ed · Communication Lead</p><span class="fc-exp">9 Yrs</span></div></div>
+      <div class="fc rev"><div class="fc-photo"><img src="faculty-5.jpg" alt="" onerror="this.style.display='none'"><div class="fp-init">RD</div></div><div class="fc-body"><div class="fc-dept">Commerce &amp; Accounts</div><h4>[Commerce Teacher Name]</h4><p>MBA · B.Ed · Senior Commerce Faculty</p><span class="fc-exp">8 Yrs</span></div></div>
+      <div class="fc rev d1"><div class="fc-photo"><img src="faculty-6.jpg" alt="" onerror="this.style.display='none'"><div class="fp-init">NJ</div></div><div class="fc-body"><div class="fc-dept">Social Science</div><h4>[SST Teacher Name]</h4><p>M.A History · B.Ed · Class Teacher IX</p><span class="fc-exp">7 Yrs</span></div></div>
+      <div class="fc rev d2"><div class="fc-photo"><img src="faculty-7.jpg" alt="" onerror="this.style.display='none'"><div class="fp-init">KP</div></div><div class="fc-body"><div class="fc-dept">Computer Science</div><h4>[CS Teacher Name]</h4><p>MCA · B.Ed · Technology &amp; Innovation</p><span class="fc-exp">6 Yrs</span></div></div>
+      <div class="fc rev d3"><div class="fc-photo"><img src="faculty-8.jpg" alt="" onerror="this.style.display='none'"><div class="fp-init">MT</div></div><div class="fc-body"><div class="fc-dept">Pre-Primary</div><h4>[Primary Teacher Name]</h4><p>B.Ed · NTT · Head of Primary Wing</p><span class="fc-exp">10 Yrs</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container">
+    <div class="shead rev">
+      <span class="stag">Achievements &amp; Awards</span>
+      <h2>A Track Record<br>That Speaks for Itself</h2>
+      <p>Numbers and recognition that reflect years of dedication from students, teachers, and families alike.</p>
+    </div>
+    <div class="ach-stats rev">
+      <div class="ach-stat"><div class="an">98<span>%</span></div><div class="al">CBSE Board Pass Rate (2025)</div></div>
+      <div class="ach-stat"><div class="an">1200<span>+</span></div><div class="al">Students Currently Enrolled</div></div>
+      <div class="ach-stat"><div class="an">80<span>+</span></div><div class="al">Qualified Teaching Staff</div></div>
+      <div class="ach-stat"><div class="an">15<span>+</span></div><div class="al">Years of Continuous Service</div></div>
+    </div>
+    <div class="ach-list rev">
+      <div class="ach-item"><div class="ach-icon ai-gold">🏆</div><div class="ach-text"><h4>District Science Olympiad — 1st Place</h4><p>Class X students secured gold at the district-level Science Olympiad, competing against 38 schools across Ballia.</p><span class="ach-year">2025</span></div></div>
+      <div class="ach-item"><div class="ach-icon ai-green">🎖️</div><div class="ach-text"><h4>Best School — Ballia District Education Awards</h4><p>Recognised for overall excellence in academic outcomes, infrastructure, and student welfare.</p><span class="ach-year">2024</span></div></div>
+      <div class="ach-item"><div class="ach-icon ai-red">📣</div><div class="ach-text"><h4>State-Level Debate Championship — Runners Up</h4><p>Our Class XI team represented Ballia at the UP State Debate Championship, finishing second among 60+ schools.</p><span class="ach-year">2024</span></div></div>
+      <div class="ach-item"><div class="ach-icon ai-gold">📚</div><div class="ach-text"><h4>100% Pass Rate — Class XII Commerce Batch</h4><p>Every Class XII Commerce student cleared boards in 2024, with 4 students scoring above 90%.</p><span class="ach-year">2024</span></div></div>
+      <div class="ach-item"><div class="ach-icon ai-green">⚽</div><div class="ach-text"><h4>District Football Champions</h4><p>Under-17 team won the Ballia District Schools Football Tournament for the second consecutive year.</p><span class="ach-year">2023</span></div></div>
+      <div class="ach-item"><div class="ach-icon ai-red">🎭</div><div class="ach-text"><h4>Best Cultural Programme — Zonal Schools Festival</h4><p>"Roots &amp; Wings" won Best Cultural Programme at the UP Zonal Schools Arts Festival.</p><span class="ach-year">2023</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <div class="container">
+    <div class="cta-strip-inner rev">
+      <span class="stag" style="color:rgba(255,255,255,.6);justify-content:center">Limited Seats · Session 2026–27</span>
+      <h2>Ready to Be Part<br>of This Story?</h2>
+      <p>Admissions are now open. Give your child the foundation they deserve.</p>
+      <div class="cta-btns">
+        <a href="admissions.html" class="btn btn-ghost">Apply for Admission →</a>
+        <a href="contact.html" class="btn" style="background:#fff;color:var(--crimson)">Book a Campus Visit</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER (slim) -->
+<footer>
+  <div class="container">
+    <div class="fslim">
+      <div>
+        <!--
+        Footer brand: uses same logo.png + school-name.png as top navbar.
+        Place both files in the same folder as this HTML file.
+        -->
+        <div class="fsbrand">
+          <img src="logo.png" alt="Logo" class="flogo-mark"
+               onerror="this.style.display='none';document.getElementById('flogofall').style.display='flex'">
+          <div class="flogo-mark-fall" id="flogofall">RA</div>
+          <img src="school-name.png" alt="Radhakrishna Academy" class="flogo-name"
+               onerror="this.style.display='none';document.getElementById('fnamefallback').style.display='block'">
+          <div class="flogo-name-fall" id="fnamefallback">Radhakrishna Academy</div>
+        </div>
+        <p class="fs-desc">A CBSE-affiliated K–12 Senior Secondary School in Ballia, UP. Building confident, capable, and compassionate young people.</p>
+        <div class="fsoc">
+          <a href="#" title="Facebook">f</a>
+          <a href="#" title="Instagram">📸</a>
+          <a href="#" title="YouTube">▶</a>
+          <a href="#" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="fcol">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="#">📍 Sawarubandh, Akhar, Ballia</a></li>
+          <li><a href="#">📍 Japlinganj, Ballia</a></li>
+          <li><a href="tel:+917XXXXXXXXX">📞 +91 7XXX XXX XXX</a></li>
+          <li><a href="mailto:info@radhakrishnaacademy.in">✉ info@radhakrishnaacademy.in</a></li>
+          <li><a href="admissions.html" style="color:var(--crimson);font-weight:600">→ Apply Now</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Radhakrishna Academy. All rights reserved.</span>
+      <span style="display:flex;align-items:center;gap:10px"><span class="cbsepill">CBSE Affiliated</span>Ballia, Uttar Pradesh</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/917XXXXXXXXX?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20admissions%20at%20Radhakrishna%20Academy%2C%20Ballia." class="wa" target="_blank" rel="noopener">
+  <div class="waring"></div>
+  <span class="watip">Chat with us</span>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60), {passive:true});
+
+function toggleNav(){
+  const m = document.getElementById('mmenu'), h = document.getElementById('ham');
+  const o = m.classList.toggle('open'); h.classList.toggle('open', o);
+}
+function closeNav(){
+  document.getElementById('mmenu').classList.remove('open');
+  document.getElementById('ham').classList.remove('open');
+}
+
+/* Reveal: body stays unclassed (all content visible) until load fires,
+   then js-ready is added and elements animate in when they enter view. */
+window.addEventListener('load', function(){
+  document.body.classList.add('js-ready');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); } });
+  }, {threshold: 0.07});
+  document.querySelectorAll('.rev').forEach(el => {
+    /* Already visible on screen? Show immediately without animation */
+    if(el.getBoundingClientRect().top < window.innerHeight - 10) el.classList.add('on');
+    else obs.observe(el);
+  });
+  /* Stagger child items inside grids */
+  ['.faculty-grid','.ach-list','.ach-stats','.values-grid','.vm-grid'].forEach(sel => {
+    document.querySelectorAll(sel).forEach(grid => {
+      const go = new IntersectionObserver(([entry]) => {
+        if(entry.isIntersecting){
+          Array.from(grid.children).forEach((ch, i) => {
+            ch.style.opacity='0'; ch.style.transform='translateY(16px)';
+            setTimeout(()=>{ ch.style.transition='opacity .45s ease,transform .45s ease'; ch.style.opacity='1'; ch.style.transform='translateY(0)'; }, i*70+40);
+          });
+          go.unobserve(grid);
+        }
+      }, {threshold:0.07});
+      go.observe(grid);
+    });
+  });
+});
+</script>
+</body>
+</html>
