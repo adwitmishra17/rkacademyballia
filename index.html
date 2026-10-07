@@ -332,6 +332,8 @@ h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.13}
 .cinfo .ci2{font-size:15.5px;color:var(--mid);line-height:1.8;margin-bottom:30px}
 .bcard{background:#fff;border-radius:var(--r);padding:24px;margin-bottom:17px;border:1px solid var(--border);box-shadow:0 4px 16px rgba(0,0,0,.07);transition:box-shadow .25s}
 .bcard:hover{box-shadow:var(--sh)}
+.bimg{margin:-24px -24px 18px;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;overflow:hidden;background:var(--light)}
+.bimg img{width:100%;height:auto}
 .btag{display:inline-block;padding:3px 11px;border-radius:50px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
 .bmain{background:#e8f5e8;color:var(--forest)}.bcity{background:#fdecea;color:var(--crimson)}
 .bcard h4{font-size:15px;color:var(--dark);margin-bottom:11px;font-family:'DM Sans',sans-serif}
@@ -826,7 +828,16 @@ footer{background:var(--dark);padding:60px 0 0}
         <h2>We're Here<br>for Your Family</h2>
         <p class="ci2">Visit us, call us, or drop a message. Our admissions team is always ready to answer your questions with care and honesty.</p>
         <div class="bcard"><div class="btag bmain">Main Campus</div><h4>Sawarubandh, Akhar — Ballia</h4><div class="cdet"><span class="cci">📍</span><span>Sawarubandh, Akhar, Ballia, Uttar Pradesh — 277001</span></div><div class="cdet"><span class="cci">📞</span><span>+91 7XXX XXX XXX</span></div><div class="cdet"><span class="cci">✉️</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3b52555d547b495a5f535a5049524853555a5a585a5f5e5642155e5f4e155255">[email&#160;protected]</a></span></div><div class="cdet"><span class="cci">🕐</span><span>Monday – Saturday: 8:00 AM – 4:00 PM</span></div></div>
-        <div class="bcard"><div class="btag bcity">City Branch</div><h4>Japlinganj, Ballia</h4><div class="cdet"><span class="cci">📍</span><span>Japlinganj, Ballia, Uttar Pradesh</span></div><div class="cdet"><span class="cci">📞</span><span>+91 7XXX XXX XXX</span></div><div class="cdet"><span class="cci">✉️</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="07646e737e477566636f666c756e746f696666646663626a7e29626372296e69">[email&#160;protected]</a></span></div></div>
+        <!--
+        ┌─────────────────────────────────────────────────────────────────┐
+        │  CITY BRANCH PHOTO — CONTACT SECTION (City Branch card)         │
+        │  File name : campus-city.jpg                                    │
+        │  Place in  : same folder as index.html                          │
+        │  Size      : ~1200×775 px (landscape), JPG                      │
+        │  Fallback  : the photo strip is hidden if the file is missing   │
+        └─────────────────────────────────────────────────────────────────┘
+        -->
+        <div class="bcard"><div class="bimg"><img src="campus-city.jpg" alt="Radhakrishna Academy City Branch campus, Japlinganj, Ballia" width="1200" height="775" loading="lazy" onerror="this.parentElement.style.display='none'"></div><div class="btag bcity">City Branch</div><h4>Japlinganj, Ballia</h4><div class="cdet"><span class="cci">📍</span><span>Japlinganj, Ballia, Uttar Pradesh</span></div><div class="cdet"><span class="cci">📞</span><span>+91 7XXX XXX XXX</span></div><div class="cdet"><span class="cci">✉️</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="07646e737e477566636f666c756e746f696666646663626a7e29626372296e69">[email&#160;protected]</a></span></div></div>
       </div>
       <div class="rev d2">
         <div class="mbox"><div class="mi">🗺️</div><h3>Find Us in Ballia</h3><p>Two campuses, both in great locations</p><p style="font-size:13px;color:rgba(255,255,255,.42)">Sawarubandh, Akhar &amp; Japlinganj</p><a href="https://maps.google.com/?q=Ballia+UP" target="_blank" rel="noopener" class="btn btn-ghost" style="margin-top:20px">Open in Google Maps →</a></div>
